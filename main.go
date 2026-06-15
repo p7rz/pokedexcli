@@ -1,7 +1,15 @@
 package main
 
-import "fmt"
+import (
+	"pokedexcli/internal/pokeapi"
+	"time"
+)
 
 func main() {
-	fmt.Println("Hello, World!")
+	pokeClient := pokeapi.NewClient(5*time.Second, time.Minute*5)
+	cfg := &configStruct{
+		pokeapiClient: pokeClient,
+		Pokedex:       make(map[string]pokeapi.Pokemon),
+	}
+	startRepl(cfg)
 }
